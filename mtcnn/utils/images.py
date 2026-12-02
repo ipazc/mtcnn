@@ -264,18 +264,20 @@ def ensure_stack(images):
 
 def load_image(image, dtype=tf.float32, device="CPU:0"):
     """
-    Loads an image and decodes it into a TensorFlow tensor, optionally normalizing it.
+    Loads and decodes an image without normalizing it.
 
     Args:
-        image (str, np.ndarray, or tf.Tensor): The input image. It can be:
+        image (str, bytes, np.ndarray, or tf.Tensor): The input image. It can be:
                                                - A file path to the image as a string.
+                                               - Raw image bytes.
                                                - A TensorFlow tensor or a NumPy array representing an image.
         dtype (tf.DType, optional): The desired data type for the decoded image. Default is tf.float32.
-        device (str, optional): the target device for the operation. Using CPU most of the times should be fine.
-    
+        device (str, optional): The target device for the operation. Using CPU most of the time should be fine.
+
     Returns:
-        tf.Tensor: The decoded image tensor, with shape (height, width, channels) and dtype `dtype`. If 
-                   `normalize=True`, the image values will be scaled to the range [0, 1].
+        np.ndarray or tf.Tensor: The decoded image with shape (height, width, channels) and dtype `dtype`.
+                                 When `dtype` is `tf.float16` or `tf.float32`, decoded pixel values are
+                                 scaled to [0, 255]. Use `normalize_images` to normalize values to [-1, 1].
     """
 
     with tf.device(device):
